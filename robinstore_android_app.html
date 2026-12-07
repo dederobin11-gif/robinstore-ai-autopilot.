@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RobinStore AI Autopilot</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .card { background: #1e293b; border-radius: 14px; padding: 18px; margin-bottom: 14px; border: 1px solid #334155; }
+    h1 { font-size: 20px; margin: 0 0 8px; color: #38bdf8; }
+    label { display: block; font-size: 13px; color: #94a3b8; margin-top: 10px; }
+    input, button { width: 100%; box-sizing: border-box; padding: 11px; border-radius: 10px; margin-top: 6px; font-size: 14px; }
+    input { background: #0f172a; color: #fff; border: 1px solid #475569; }
+    button { background: #0284c7; color: #fff; font-weight: 600; border: none; cursor: pointer; }
+    .status { font-size: 13px; color: #4ade80; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>RobinStore AI Affiliate Autopilot</h1>
+    <p style="font-size:13px;color:#cbd5e1;margin:0;">Panel kontrol mobile untuk terhubung ke API Gateway server Anda.</p>
+    <label>URL Server API Gateway</label>
+    <input id="apiUrl" type="url" placeholder="https://api.domain-anda.com" />
+    <button onclick="saveConfig()">Simpan & Tes Koneksi</button>
+    <div id="status" class="status">Siap dikonfigurasi.</div>
+  </div>
+  <script>
+    const el = document.getElementById('apiUrl');
+    const st = document.getElementById('status');
+    el.value = localStorage.getItem('robinstore_api_url') || '';
+    function saveConfig() {
+      const val = el.value.trim();
+      localStorage.setItem('robinstore_api_url', val);
+      st.textContent = val ? 'Tersimpan: ' + val : 'URL dikosongkan.';
+    }
+  </script>
+</body>
+</html>
