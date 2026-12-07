@@ -1,0 +1,8 @@
+{
+  "appId": "com.robinstore.aiaffiliate",
+  "appName": "RobinStore AI Autopilot",
+  "webDir": "www",
+  "server": {
+    "cleartext": true
+  }
+}
