@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,15 +26,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Prepare web assets & Capacitor Android project
         run: |
           mkdir -p www
           cp robinstore_android_app.html www/index.html
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "RobinStore AI Autopilot" "com.robinstore.aiaffiliate" --web-dir www
+          npx cap init "RobinStore AI Autopilot" "com.robinstore.aiaffiliate" --web-dir www --non-interactive
           npx cap add android
 
       - name: Build Debug APK
