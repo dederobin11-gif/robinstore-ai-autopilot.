@@ -36,13 +36,16 @@ jobs:
           cp robinstore_android_app.html www/index.html
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap add android
+          if [ -f capacitor.config.json ]; then
+            cp capacitor.config.json android/app/src/main/assets/capacitor.config.json 2>/dev/null || true
+          fi
           npx cap sync android
 
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
