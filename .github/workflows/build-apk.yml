@@ -26,18 +26,23 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Accept Android SDK licenses
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+
       - name: Prepare web assets & Capacitor Android project
         run: |
           mkdir -p www
           cp robinstore_android_app.html www/index.html
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap add android
+          npx cap sync android
 
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
