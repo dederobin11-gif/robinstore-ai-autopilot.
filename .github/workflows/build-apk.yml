@@ -25,7 +25,19 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
- || true
+
+      - name: Accept Android SDK licenses
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+
+      - name: Prepare web assets & Capacitor Android project
+        run: |
+          mkdir -p www
+          cp robinstore_android_app.html www/index.html
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android
+          if [ -f capacitor.config.json ]; then
+            cp capacitor.config.json android/app/src/main/assets/capacitor.config.json 2>/dev/null || true
           fi
           npx cap sync android
 
